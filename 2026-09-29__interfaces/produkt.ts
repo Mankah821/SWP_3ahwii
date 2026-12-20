@@ -49,6 +49,9 @@ export class Produkt implements Comparable<Produkt>, Versendbar {
 // Structural typing: Diese Funktion verlangt nur die FORM von Versendbar.
 // TODO HÜ (schriftlich, als Kommentar hier): Warum kompiliert der Aufruf
 // akzeptiereVersendbar({ versandkosten: () => 0 }) ohne implements und ohne class?
+
+//Structural Typing bedeutet, dass TypeScript nur prüft, ob ein Objekt die benötigte Struktur besitzt.
+// Deshalb funktioniert { versandkosten: () => 0 } auch ohne implements Versendbar und ohne eigene Klasse.
 export function akzeptiereVersendbar(v: Versendbar): number {
   return v.versandkosten();
 }
